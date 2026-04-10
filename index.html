@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio Pro - Selección Rápida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #050505; color: #e5e7eb; -webkit-tap-highlight-color: transparent; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+        .data-chip {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            user-select: all; /* Permite seleccionar todo el texto con un toque */
+        }
+        .data-chip:active { background: rgba(59, 130, 246, 0.3); }
+        .toast {
+            visibility: hidden; opacity: 0; transition: all 0.3s;
+            transform: translate(-50%, -20px);
+        }
+        .toast.show { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    </style>
+</head>
+<body class="min-h-screen pb-20 px-4">
+
+    <div id="toast" class="toast fixed top-6 left-1/2 bg-blue-600 text-white px-6 py-2 rounded-full shadow-2xl z-50 font-bold text-sm">
+        Copiado al portapapeles
+    </div>
+
+    <div class="container mx-auto max-w-lg">
+        <header class="text-center py-8">
+            <h1 class="text-2xl font-black text-white uppercase tracking-tighter">Directorio 2026</h1>
+            <p class="text-zinc-500 text-[10px] uppercase tracking-[0.2em] mt-1">Selecciona o toca para copiar</p>
+            
+            <div class="mt-6 relative">
+                <input type="text" id="searchInput" onkeyup="filterContacts()" placeholder="Buscar contacto..." 
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-3 px
